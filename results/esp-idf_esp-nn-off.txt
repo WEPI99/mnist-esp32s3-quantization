@@ -1,0 +1,44 @@
+MNIST float32 vs int8 on ESP32-S3: ESP-IDF, ESP-NN OFF
+Board : ESP32-S3-DevKitC-1 N16R8, 240 MHz
+Stack : ESP-IDF v6.1.1, esp-tflite-micro 1.4.4, esp-nn 1.6.0 set to ANSI C
+Note  : The line "ESP-NN : NYALA" is a label bug (the #if checked the wrong
+        config name). ESP-NN was actually OFF in this build: int8 arena fell
+        from 59340 to 30380 bytes, the app code segment was ~33 KB smaller,
+        and int8 latency rose from 24.27 ms to 142.54 ms.
+
+--- Boot info (selected lines) ---
+I (24) boot: ESP-IDF v6.1.1 2nd stage bootloader
+I (25) boot: chip revision: v0.2
+I (32) boot.esp32s3: SPI Flash Size : 16MB
+I (308) esp_psram: Found 8MB PSRAM device
+I (1057) cpu_start: cpu freq: 240000000 Hz
+I (1071) app_init: Compile time:     Dec 23 2026 02:15:02
+I (1080) app_init: ESP-IDF:          v6.1.1
+
+--- Program output ---
+=== MNIST float32 vs int8 di ESP32-S3 (ESP-IDF) ===
+ESP-NN : NYALA
+CPU    : 240 MHz
+Arena di RAM internal
+
+===== Model float32 =====
+  gambar 0: label 7, tebakan 7
+  gambar 1: label 2, tebakan 2
+  gambar 2: label 1, tebakan 1
+  gambar 3: label 0, tebakan 0
+  gambar 4: label 4, tebakan 4
+Benar          : 100 / 100
+Rata-rata waktu: 750.79 ms per gambar
+Memori arena   : 110856 byte
+
+===== Model int8 =====
+  gambar 0: label 7, tebakan 7
+  gambar 1: label 2, tebakan 2
+  gambar 2: label 1, tebakan 1
+  gambar 3: label 0, tebakan 0
+  gambar 4: label 4, tebakan 4
+Benar          : 100 / 100
+Rata-rata waktu: 142.54 ms per gambar
+Memori arena   : 30380 byte
+
+Selesai.

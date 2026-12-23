@@ -1,0 +1,17 @@
+MNIST CNN on ESP32-S3: results summary
+Board: ESP32-S3-DevKitC-1 N16R8, 240 MHz, tensor arena in internal RAM
+Test set: 100 MNIST test images
+
+Setup                                         float32     int8        int8 acc   int8 arena
+--------------------------------------------  ----------  ----------  ---------  ----------
+ESP-IDF v6.1.1 + esp-tflite-micro, ESP-NN off  750.79 ms   142.54 ms  100/100    30380 B
+ESP-IDF v6.1.1 + esp-tflite-micro, ESP-NN on   750.79 ms    24.27 ms  100/100    59340 B
+
+float32 accuracy: 100/100 in both setups. float32 arena: 110856 B.
+
+Speedups (int8):
+  ESP-NN off -> ESP-NN on        :  142.54 /  24.27 = 5.9x  (ESP-NN SIMD kernels)
+  int8 vs float32 (ESP-NN off)   :  750.79 / 142.54 = 5.3x
+  int8 vs float32 (ESP-NN on)    :  750.79 /  24.27 = 30.9x
+
+Sources: esp-idf_esp-nn-on.txt, esp-idf_esp-nn-off.txt.

@@ -1,0 +1,4 @@
+CompileFlags:
+  CompilationDatabase: /Users/macbook/workspace/mnist_esp32/build
+  Remove: [-m*, -f*]
+  BuiltinHeaders: QueryDriver

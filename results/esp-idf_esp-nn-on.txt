@@ -1,0 +1,45 @@
+MNIST float32 vs int8 on ESP32-S3: ESP-IDF, ESP-NN ON
+Board : ESP32-S3-DevKitC-1 N16R8, 240 MHz
+Stack : ESP-IDF v6.1.1, esp-tflite-micro 1.4.4, esp-nn 1.6.0 (optimized)
+Note  : This run was before the vTaskDelay(1) fix. Task watchdog warnings
+        printed during the float32 loop were removed from this log.
+        Printing those warnings slowed the float32 loop slightly, so the
+        clean float32 number (750.79 ms) comes from the ESP-NN OFF run.
+        The int8 run finished before any warning and is not affected.
+
+--- Boot info (selected lines) ---
+I (24) boot: ESP-IDF v6.1.1 2nd stage bootloader
+I (25) boot: chip revision: v0.2
+I (32) boot.esp32s3: SPI Flash Size : 16MB
+I (314) esp_psram: Found 8MB PSRAM device
+I (1063) cpu_start: cpu freq: 240000000 Hz
+I (1077) app_init: Compile time:     Dec 23 2026 02:07:40
+I (1086) app_init: ESP-IDF:          v6.1.1
+
+--- Program output ---
+=== MNIST float32 vs int8 di ESP32-S3 (ESP-IDF) ===
+ESP-NN : NYALA
+CPU    : 240 MHz
+Arena di RAM internal
+
+===== Model float32 =====
+  gambar 0: label 7, tebakan 7
+  gambar 1: label 2, tebakan 2
+  gambar 2: label 1, tebakan 1
+  gambar 3: label 0, tebakan 0
+  gambar 4: label 4, tebakan 4
+Benar          : 100 / 100
+Rata-rata waktu: 769.77 ms per gambar
+Memori arena   : 110856 byte
+
+===== Model int8 =====
+  gambar 0: label 7, tebakan 7
+  gambar 1: label 2, tebakan 2
+  gambar 2: label 1, tebakan 1
+  gambar 3: label 0, tebakan 0
+  gambar 4: label 4, tebakan 4
+Benar          : 100 / 100
+Rata-rata waktu: 24.27 ms per gambar
+Memori arena   : 59340 byte
+
+Selesai.

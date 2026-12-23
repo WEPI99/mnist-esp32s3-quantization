@@ -1,0 +1,28 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="blinker" />
+          <option value="click" />
+          <option value="colorama" />
+          <option value="cors" />
+          <option value="filelock" />
+          <option value="Flask" />
+          <option value="Flask-Cors" />
+          <option value="future" />
+          <option value="gevent" />
+          <option value="greenlet" />
+          <option value="itsdangerous" />
+          <option value="PySocks" />
+          <option value="requests-file" />
+          <option value="tldextract" />
+          <option value="Werkzeug" />
+          <option value="zope.event" />
+          <option value="zope.interface" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>

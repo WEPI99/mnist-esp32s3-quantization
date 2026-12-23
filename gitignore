@@ -1,0 +1,18 @@
+# ESP-IDF build output (generated, very large)
+esp-idf/mnist_esp32/build/
+esp-idf/mnist_esp32/managed_components/
+esp-idf/mnist_esp32/sdkconfig
+esp-idf/mnist_esp32/sdkconfig.old
+
+# Eclipse / Espressif-IDE project files
+.project
+.cproject
+.settings/
+.launches/
+
+# macOS
+.DS_Store
+
+# Python / Colab
+__pycache__/
+.ipynb_checkpoints/
