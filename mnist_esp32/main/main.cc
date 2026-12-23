@@ -81,7 +81,7 @@ static void runModel(const unsigned char* model_data, bool is_int8, const char* 
 extern "C" void app_main(void) {
   vTaskDelay(pdMS_TO_TICKS(1000));
   printf("\n=== MNIST float32 vs int8 di ESP32-S3 (ESP-IDF) ===\n");
-#if CONFIG_ESP_TFLITE_MICRO_USE_ESP_NN
+#if CONFIG_NN_OPTIMIZED
   printf("ESP-NN : NYALA\n");
 #else
   printf("ESP-NN : MATI\n");

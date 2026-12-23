@@ -95,13 +95,13 @@ The converter picks these values by running a **representative dataset** through
 
 ```
 notebooks/
-  01_train_mnist.ipynb         # training in Colab
-  02_quantize_export.ipynb     # TFLite conversion, evaluation, C export
+  Mnist_CNN .ipynb         # training in Colab
+  Quantitaized_model.ipynb # TFLite conversion, evaluation, C export
 models/
   mnist_cnn.keras
-  model_float32.tflite
-  model_int8.tflite
-esp-idf/mnist_esp32/           # main project (ESP-IDF)
+  mnist_float32.tflite
+  mnist_int8.tflite
+mnist_esp32/                   # main project (ESP-IDF)
   CMakeLists.txt
   sdkconfig.defaults
   main/
